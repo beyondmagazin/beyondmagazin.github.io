@@ -1,0 +1,244 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="BEYOND — Le magazine des filles d'aujourd'hui. Beauté, style, esprit, femmes, égalité, planète et monde.">
+<title>BEYOND — Le magazine des filles d'aujourd'hui</title>
+<style>
+:root{
+  --red:#AE263D; --mint:#C7E9D9; --matcha:#B7C99A; --matcha-light:#E7EBCB;
+  --pink:#F0C9D5; --ivory:#F7F3EA; --ink:#292622; --muted:#77716A;
+  --line:rgba(41,38,34,.16); --serif: Georgia, "Times New Roman", serif;
+  --sans: "Helvetica Neue", Arial, sans-serif;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--ivory);color:var(--ink);font-family:var(--sans);line-height:1.55}
+a{color:inherit;text-decoration:none}
+button{font:inherit}
+.topline{height:5px;background:var(--red)}
+header{padding:25px 6vw 0}
+.header-row{display:flex;align-items:center;justify-content:space-between;gap:20px;border-bottom:1px solid var(--line);padding-bottom:18px}
+.edition-note,.date-note{font-size:10px;letter-spacing:.18em;text-transform:uppercase;color:var(--muted)}
+.logo{font-family:var(--serif);font-size:clamp(38px,6vw,66px);font-weight:400;letter-spacing:.055em;line-height:1;color:var(--red)}
+.logo-small{font-family:var(--serif);font-size:25px;letter-spacing:.07em;color:var(--red)}
+nav{display:flex;justify-content:center;flex-wrap:wrap;gap:clamp(13px,2.4vw,32px);padding:17px 0 19px;border-bottom:1px solid var(--line)}
+nav a{font-size:10px;letter-spacing:.14em;text-transform:uppercase}
+nav a:hover,.text-link:hover{color:var(--red)}
+.lang{border:1px solid var(--line);background:transparent;padding:7px 11px;font-size:10px;letter-spacing:.12em;cursor:pointer}
+main{max-width:1320px;margin:auto;padding:0 6vw}
+.hero{display:grid;grid-template-columns:1.03fr .97fr;gap:5vw;align-items:center;padding:65px 0 72px}
+.eyebrow{font-size:10px;letter-spacing:.2em;text-transform:uppercase;color:var(--red);font-weight:600}
+h1,h2,h3,p{margin-top:0}
+h1{font-family:var(--serif);font-size:clamp(48px,7vw,92px);line-height:.98;font-weight:400;letter-spacing:-.045em;margin:20px 0 23px}
+h1 em{color:var(--red);font-weight:400}
+.hero-copy{max-width:490px;color:#625c55;font-size:15px}
+.hero-actions{display:flex;gap:12px;flex-wrap:wrap;margin-top:30px}
+.button{display:inline-block;background:var(--red);color:white;padding:13px 20px;font-size:10px;letter-spacing:.13em;text-transform:uppercase;border:1px solid var(--red)}
+.button.secondary{background:transparent;color:var(--red)}
+.hero-art{min-height:440px;background:linear-gradient(145deg,var(--pink),#F6DCE3 38%,var(--mint) 76%,var(--matcha-light));position:relative;display:flex;align-items:center;justify-content:center;overflow:hidden}
+.hero-art:before,.hero-art:after{content:"";position:absolute;border:1px solid rgba(174,38,61,.38);border-radius:50%;width:75%;height:75%;transform:rotate(-28deg)}
+.hero-art:after{width:55%;height:95%;transform:rotate(35deg)}
+.art-caption{position:absolute;bottom:22px;left:25px;font-family:var(--serif);font-style:italic;font-size:17px;color:#514b43}
+.art-word{font-family:var(--serif);font-size:clamp(58px,9vw,120px);color:var(--red);letter-spacing:.04em;z-index:1}
+.ticker{border-top:1px solid var(--line);border-bottom:1px solid var(--line);padding:15px 0;display:flex;justify-content:center;gap:25px;flex-wrap:wrap;font-size:10px;letter-spacing:.17em;text-transform:uppercase;color:var(--red)}
+section{padding:66px 0;border-bottom:1px solid var(--line)}
+.section-head{display:flex;justify-content:space-between;align-items:end;gap:20px;margin-bottom:28px}
+.section-head h2{font-family:var(--serif);font-size:clamp(34px,4vw,52px);font-weight:400;line-height:1;margin:8px 0 0}
+.section-head p{max-width:360px;color:var(--muted);font-size:13px;margin:0}
+.feature-grid{display:grid;grid-template-columns:1.15fr .85fr;gap:22px}
+.feature{min-height:360px;padding:30px;display:flex;flex-direction:column;justify-content:end;position:relative;overflow:hidden}
+.feature.primary{background:linear-gradient(145deg,#d9e8d9,#b6c89a 60%,#e9dfd4)}
+.feature.secondary{background:linear-gradient(145deg,#f1d9df,#e9e9d2)}
+.feature .number{font-family:var(--serif);font-size:clamp(90px,13vw,160px);line-height:.8;color:rgba(174,38,61,.24);position:absolute;right:20px;top:15px}
+.feature h3{font-family:var(--serif);font-size:clamp(29px,4vw,45px);line-height:1.02;font-weight:400;max-width:470px;margin:0 0 12px;position:relative}
+.feature p{max-width:400px;font-size:13px;color:#514b43;margin:0 0 16px;position:relative}
+.text-link{font-size:10px;text-transform:uppercase;letter-spacing:.15em;color:var(--red);position:relative}
+.category-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:12px}
+.category{min-height:175px;padding:20px;background:#fffaf2;border:1px solid var(--line);display:flex;flex-direction:column;justify-content:space-between;transition:transform .2s,background .2s}
+.category:hover{transform:translateY(-3px);background:var(--pink)}
+.category .idx{font-size:10px;letter-spacing:.15em;color:var(--red)}
+.category h3{font-family:var(--serif);font-weight:400;font-size:26px;margin:0}
+.category p{font-size:12px;color:var(--muted);margin:0}
+.articles{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+.article{border-top:1px solid var(--line);padding-top:14px}
+.article-visual{height:170px;margin-bottom:15px;display:flex;align-items:center;justify-content:center;font-family:var(--serif);font-size:48px;color:var(--red)}
+.v1{background:var(--pink)}.v2{background:var(--mint)}.v3{background:linear-gradient(135deg,var(--matcha-light),var(--pink))}
+.article .tag{font-size:9px;letter-spacing:.16em;text-transform:uppercase;color:var(--red)}
+.article h3{font-family:var(--serif);font-weight:400;font-size:25px;line-height:1.12;margin:9px 0}
+.article p{font-size:12px;color:var(--muted);margin-bottom:13px}
+.issue{background:var(--red);color:#fff;padding:42px;display:grid;grid-template-columns:1fr auto;align-items:center;gap:25px}
+.issue .eyebrow{color:var(--pink)}
+.issue h2{font-family:var(--serif);font-weight:400;font-size:clamp(34px,5vw,58px);line-height:1;margin:12px 0}
+.issue p{font-size:13px;max-width:520px;color:#f7e9e9;margin:0}
+.issue .button{background:var(--ivory);color:var(--red);border-color:var(--ivory);white-space:nowrap}
+.about-grid{display:grid;grid-template-columns:.8fr 1.2fr;gap:7vw;align-items:start}
+.about-grid h2{font-family:var(--serif);font-size:clamp(38px,5vw,60px);font-weight:400;line-height:1;margin:10px 0}
+.about-grid p{font-size:14px;color:#625c55}
+.values{display:flex;flex-wrap:wrap;gap:9px;margin-top:22px}
+.values span{border:1px solid var(--line);border-radius:30px;padding:8px 13px;font-size:10px;letter-spacing:.08em;text-transform:uppercase}
+.newsletter{background:var(--mint);padding:40px;display:grid;grid-template-columns:1fr 1fr;gap:30px;align-items:center}
+.newsletter h2{font-family:var(--serif);font-weight:400;font-size:40px;line-height:1;margin:0}
+.newsletter p{font-size:13px;color:#4f5c52;margin:10px 0 0}
+.newsletter form{display:flex;gap:8px}
+.newsletter input{min-width:0;flex:1;padding:13px;border:1px solid rgba(41,38,34,.25);background:#fffaf2;font:inherit;font-size:12px}
+.newsletter button{background:var(--red);color:white;border:0;padding:0 17px;font-size:10px;letter-spacing:.1em;text-transform:uppercase;cursor:pointer}
+footer{padding:35px 6vw 45px;max-width:1320px;margin:auto}
+.footer-top{display:flex;justify-content:space-between;align-items:center;gap:20px;flex-wrap:wrap}
+footer p{font-size:11px;color:var(--muted);margin:18px 0 0}
+.small-links{display:flex;gap:18px;flex-wrap:wrap;font-size:10px;letter-spacing:.1em;text-transform:uppercase}
+.notice{font-size:11px;color:var(--muted);margin-top:12px}
+@media(max-width:800px){
+ .hero{grid-template-columns:1fr;padding:45px 0}
+ .hero-art{min-height:300px}
+ .feature-grid,.about-grid,.newsletter{grid-template-columns:1fr}
+ .category-grid{grid-template-columns:repeat(2,1fr)}
+ .articles{grid-template-columns:1fr 1fr}
+ .issue{grid-template-columns:1fr;padding:30px}
+}
+@media(max-width:520px){
+ header{padding:20px 5vw 0}main{padding:0 5vw}
+ .edition-note{display:none}.header-row{justify-content:center;position:relative}
+ .date-note{position:absolute;right:0;font-size:8px}
+ nav{gap:12px}.hero-art{min-height:245px}
+ .category-grid,.articles{grid-template-columns:1fr 1fr}
+ .category{min-height:155px;padding:15px}.category h3{font-size:22px}
+ .feature{min-height:300px;padding:22px}
+ .newsletter{padding:25px}.newsletter form{flex-direction:column}
+ .newsletter button{padding:13px}
+}
+</style>
+</head>
+<body>
+<div class="topline"></div>
+<header>
+  <div class="header-row">
+    <div class="edition-note" data-fr="Le magazine des filles d’aujourd’hui" data-en="The magazine for today's young women">Le magazine des filles d’aujourd’hui</div>
+    <a class="logo" href="#accueil" aria-label="BEYOND, accueil">BEYOND</a>
+    <div style="display:flex;align-items:center;gap:12px"><span class="date-note">N° 001 · 2026</span><button class="lang" id="langBtn" type="button">EN</button></div>
+  </div>
+  <nav aria-label="Navigation principale">
+    <a href="#beauty" data-fr="Beauté" data-en="Beauty">Beauté</a>
+    <a href="#style" data-fr="Style" data-en="Style">Style</a>
+    <a href="#mind" data-fr="Esprit" data-en="Mind">Esprit</a>
+    <a href="#women" data-fr="Femmes" data-en="Women">Femmes</a>
+    <a href="#equality" data-fr="Égalité" data-en="Equality">Égalité</a>
+    <a href="#planet" data-fr="Planète" data-en="Planet">Planète</a>
+    <a href="#world" data-fr="Monde" data-en="World">Monde</a>
+    <a href="#notre-regard" data-fr="Débat" data-en="The debate">Débat</a>
+  </nav>
+</header>
+<main id="accueil">
+  <div class="hero">
+    <div>
+      <div class="eyebrow" data-fr="Bienvenue dans votre nouvel espace" data-en="Welcome to your new space">Bienvenue dans votre nouvel espace</div>
+      <h1 data-fr="Voir plus loin.<br><em>Aller au-delà.</em>" data-en="Look further.<br><em>Go beyond.</em>">Voir plus loin.<br><em>Aller au-delà.</em></h1>
+      <p class="hero-copy" data-fr="Un magazine pour celles qui aiment prendre soin d’elles, affirmer leur style, nourrir leur curiosité et comprendre le monde qui les entoure." data-en="A magazine for those who love caring for themselves, expressing their style, feeding their curiosity and understanding the world around them.">Un magazine pour celles qui aiment prendre soin d’elles, affirmer leur style, nourrir leur curiosité et comprendre le monde qui les entoure.</p>
+      <div class="hero-actions">
+        <a class="button" href="#articles" data-fr="Explorer le magazine" data-en="Explore the magazine">Explorer le magazine</a>
+        <a class="button secondary" href="#apropos" data-fr="Notre histoire" data-en="Our story">Notre histoire</a>
+      </div>
+    </div>
+    <div class="hero-art" aria-label="Composition graphique abstraite aux couleurs de BEYOND">
+      <div class="art-word">BEYOND</div>
+      <div class="art-caption" data-fr="Plus qu’une beauté. Une vision du monde." data-en="More than beauty. A view of the world.">Plus qu’une beauté. Une vision du monde.</div>
+    </div>
+  </div>
+  <div class="ticker"><span>BEAUTÉ</span><span>✳</span><span>STYLE</span><span>✳</span><span>ESPRIT</span><span>✳</span><span>FEMMES</span><span>✳</span><span>PLANÈTE</span><span>✳</span><span>MONDE</span></div>
+
+  <section id="editions">
+    <div class="section-head">
+      <div><div class="eyebrow" data-fr="À la une" data-en="Featured">À la une</div><h2 data-fr="Deux éditions.<br>Une même vision." data-en="Two editions.<br>One shared vision.">Deux éditions.<br>Une même vision.</h2></div>
+      <p data-fr="Deux rendez-vous par mois pour prendre soin de soi et rester attentive à ce qui se passe autour de nous." data-en="Two editions every month to care for ourselves and stay curious about the world around us.">Deux rendez-vous par mois pour prendre soin de soi et rester attentive à ce qui se passe autour de nous.</p>
+    </div>
+    <div class="feature-grid">
+      <article class="feature primary"><div class="number">01</div><div class="eyebrow">BEYOND · ÉDITION ÉCLAT</div><h3 data-fr="Un glow up qui commence à l’intérieur." data-en="A glow-up that starts within.">Un glow up qui commence à l’intérieur.</h3><p data-fr="Beauté, style, culture et idées pour construire une vie qui te ressemble." data-en="Beauty, style, culture and ideas to build a life that feels like yours.">Beauté, style, culture et idées pour construire une vie qui te ressemble.</p><a class="text-link" href="#articles" data-fr="Découvrir l’édition →" data-en="Discover the issue →">Découvrir l’édition →</a></article>
+      <article class="feature secondary"><div class="number">02</div><div class="eyebrow">BEYOND · ÉDITION MONDE</div><h3 data-fr="S’informer, comprendre, faire bouger les choses." data-en="Learn, understand, make a difference.">S’informer, comprendre, faire bouger les choses.</h3><p data-fr="Des histoires, des droits et des enjeux qui méritent notre attention." data-en="Stories, rights and issues that deserve our attention.">Des histoires, des droits et des enjeux qui méritent notre attention.</p><a class="text-link" href="#articles" data-fr="Découvrir l’édition →" data-en="Discover the issue →">Découvrir l’édition →</a></article>
+    </div>
+  </section>
+
+  <section id="rubriques">
+    <div class="section-head"><div><div class="eyebrow" data-fr="Nos univers" data-en="Explore">Nos univers</div><h2 data-fr="Sept façons de voir<br>plus loin." data-en="Seven ways to<br>look further.">Sept façons de voir<br>plus loin.</h2></div><p data-fr="De la beauté à l’actualité internationale, chaque rubrique ouvre une nouvelle perspective." data-en="From beauty to international news, every section opens a new perspective.">De la beauté à l’actualité internationale, chaque rubrique ouvre une nouvelle perspective.</p></div>
+    <div class="category-grid">
+      <a class="category" id="beauty" href="#articles"><span class="idx">01 / BEAUTÉ</span><h3 data-fr="Beauté" data-en="Beauty">Beauté</h3><p data-fr="Soins, maquillage et bien-être." data-en="Skincare, makeup and wellbeing.">Soins, maquillage et bien-être.</p></a>
+      <a class="category" id="style" href="#articles"><span class="idx">02 / STYLE</span><h3>Style</h3><p data-fr="Mode, tendances et seconde main." data-en="Fashion, trends and second-hand.">Mode, tendances et seconde main.</p></a>
+      <a class="category" id="mind" href="#articles"><span class="idx">03 / ESPRIT</span><h3 data-fr="Esprit" data-en="Mind">Esprit</h3><p data-fr="Culture, idées et développement personnel." data-en="Culture, ideas and personal growth.">Culture, idées et développement personnel.</p></a>
+      <a class="category" id="women" href="#articles"><span class="idx">04 / FEMMES</span><h3 data-fr="Femmes" data-en="Women">Femmes</h3><p data-fr="Droits, parcours et égalité." data-en="Rights, stories and equality.">Droits, parcours et égalité.</p></a>
+      <a class="category" id="equality" href="#articles"><span class="idx">05 / ÉGALITÉ</span><h3 data-fr="Égalité" data-en="Equality">Égalité</h3><p data-fr="Diversité, respect et inclusion." data-en="Diversity, respect and inclusion.">Diversité, respect et inclusion.</p></a>
+      <a class="category" id="planet" href="#articles"><span class="idx">06 / PLANÈTE</span><h3>Planète</h3><p data-fr="Climat, animaux et environnement." data-en="Climate, animals and environment.">Climat, animaux et environnement.</p></a>
+      <a class="category" id="world" href="#articles"><span class="idx">07 / MONDE</span><h3 data-fr="Monde" data-en="World">Monde</h3><p data-fr="Actualité et cultures du monde." data-en="News and cultures around the world.">Actualité et cultures du monde.</p></a>
+    </div>
+  </section>
+
+  <section id="articles">
+    <div class="section-head"><div><div class="eyebrow" data-fr="À lire en ce moment" data-en="On the reading list">À lire en ce moment</div><h2 data-fr="Les idées à garder." data-en="Ideas to keep.">Les idées à garder.</h2></div><p data-fr="Une sélection de sujets pour commencer à explorer l’univers BEYOND." data-en="A selection of topics to start exploring the world of BEYOND.">Une sélection de sujets pour commencer à explorer l’univers BEYOND.</p></div>
+    <div class="articles">
+      <article class="article"><div class="article-visual v1">01</div><span class="tag" data-fr="Beauté · Réflexion" data-en="Beauty · Perspective">Beauté · Réflexion</span><h3 data-fr="Le glow up sans pression" data-en="The glow-up without pressure">Le glow up sans pression</h3><p data-fr="Et si évoluer signifiait surtout apprendre à mieux se connaître ?" data-en="What if growing meant, above all, getting to know yourself better?">Et si évoluer signifiait surtout apprendre à mieux se connaître ?</p><a class="text-link" href="#apropos" data-fr="Bientôt disponible" data-en="Coming soon">Bientôt disponible</a></article>
+      <article class="article"><div class="article-visual v2">02</div><span class="tag" data-fr="Esprit · Culture" data-en="Mind · Culture">Esprit · Culture</span><h3 data-fr="Pourquoi la curiosité change tout" data-en="Why curiosity changes everything">Pourquoi la curiosité change tout</h3><p data-fr="Lire, questionner, découvrir : la curiosité est une force qui se cultive." data-en="Reading, questioning, discovering: curiosity is a strength we can nurture.">Lire, questionner, découvrir : la curiosité est une force qui se cultive.</p><a class="text-link" href="#apropos" data-fr="Bientôt disponible" data-en="Coming soon">Bientôt disponible</a></article>
+      <article class="article"><div class="article-visual v3">03</div><span class="tag" data-fr="Planète · Décryptage" data-en="Planet · Explainer">Planète · Décryptage</span><h3 data-fr="Ce qu’il faut comprendre de la fast fashion" data-en="Understanding fast fashion">Ce qu’il faut comprendre de la fast fashion</h3><p data-fr="Derrière les vêtements à petits prix, quelles sont les conséquences ?" data-en="Behind low-cost clothing, what are the consequences?">Derrière les vêtements à petits prix, quelles sont les conséquences ?</p><a class="text-link" href="#apropos" data-fr="Bientôt disponible" data-en="Coming soon">Bientôt disponible</a></article>
+    </div>
+  </section>
+
+  <section id="notre-regard">
+    <div class="section-head">
+      <div><div class="eyebrow" data-fr="Opinion · Analyse · Solutions" data-en="Opinion · Analysis · Solutions">Opinion · Analyse · Solutions</div>
+      <h2 data-fr="Prendre position.<br>Penser plus loin." data-en="Speak thoughtfully.<br>Think further.">Prendre position.<br>Penser plus loin.</h2></div>
+      <p data-fr="Une rubrique pour décrypter les décisions publiques, questionner leurs conséquences et mettre des solutions concrètes sur la table." data-en="A section to examine public decisions, question their consequences and put practical solutions on the table.">Une rubrique pour décrypter les décisions publiques, questionner leurs conséquences et mettre des solutions concrètes sur la table.</p>
+    </div>
+    <div class="feature-grid">
+      <article class="feature secondary">
+        <div class="number">✳</div><div class="eyebrow" data-fr="La méthode BEYOND" data-en="The BEYOND method">La méthode BEYOND</div>
+        <h3 data-fr="Ne pas s’arrêter à la réaction. Chercher à comprendre." data-en="Go beyond the reaction. Seek to understand.">Ne pas s’arrêter à la réaction. Chercher à comprendre.</h3>
+        <p data-fr="Chaque décryptage distingue les faits vérifiés, les conséquences possibles, notre analyse et les pistes de solution. Les sources sont toujours indiquées." data-en="Every explainer separates verified facts, possible consequences, our analysis and potential solutions. Sources are always provided.">Chaque décryptage distingue les faits vérifiés, les conséquences possibles, notre analyse et les pistes de solution. Les sources sont toujours indiquées.</p>
+        <a class="text-link" href="#apropos" data-fr="Découvrir notre approche →" data-en="Discover our approach →">Découvrir notre approche →</a>
+      </article>
+      <article class="feature primary">
+        <div class="number">01</div><div class="eyebrow" data-fr="Notre regard · Décryptage" data-en="Our view · Explainer">Notre regard · Décryptage</div>
+        <h3 data-fr="Une décision politique : les bonnes questions à se poser" data-en="A political decision: the questions worth asking">Une décision politique : les bonnes questions à se poser</h3>
+        <p data-fr="Qui est concerné ? Quels effets sont documentés ? Quelles autres réponses pourraient être envisagées ? Un modèle de lecture critique, sans raccourcis." data-en="Who is affected? What impacts are documented? What other responses could be considered? A model for critical reading, without shortcuts.">Qui est concerné ? Quels effets sont documentés ? Quelles autres réponses pourraient être envisagées ? Un modèle de lecture critique, sans raccourcis.</p>
+        <a class="text-link" href="#apropos" data-fr="Exemple de rubrique →" data-en="About this section →">Exemple de rubrique →</a>
+      </article>
+    </div>
+    <p class="notice" data-fr="Notre règle : vérifier les faits, citer des sources fiables, présenter les désaccords importants et distinguer clairement information, analyse et opinion." data-en="Our rule: verify facts, cite reliable sources, represent important disagreements and clearly distinguish information, analysis and opinion.">Notre règle : vérifier les faits, citer des sources fiables, présenter les désaccords importants et distinguer clairement information, analyse et opinion.</p>
+  </section>
+
+  <section>
+    <div class="issue"><div><div class="eyebrow" data-fr="Le premier numéro" data-en="The first issue">Le premier numéro</div><h2>MORE THAN A GLOW UP</h2><p data-fr="Un premier numéro autour d’une idée simple : grandir, ce n’est pas devenir quelqu’un d’autre. C’est découvrir tout ce que l’on peut être." data-en="A first issue built around one simple idea: growing does not mean becoming someone else. It means discovering all that you can be.">Un premier numéro autour d’une idée simple : grandir, ce n’est pas devenir quelqu’un d’autre. C’est découvrir tout ce que l’on peut être.</p></div><a class="button" href="#newsletter" data-fr="Être informée du lancement" data-en="Get launch updates">Être informée du lancement</a></div>
+  </section>
+
+  <section id="apropos">
+    <div class="about-grid"><div><div class="eyebrow" data-fr="À propos de BEYOND" data-en="About BEYOND">À propos de BEYOND</div><h2 data-fr="La beauté n’est qu’un début." data-en="Beauty is only the beginning.">La beauté n’est qu’un début.</h2></div><div><p data-fr="BEYOND est un magazine pensé pour les jeunes femmes qui veulent évoluer sans se transformer pour plaire. Un espace où l’esthétique rencontre la curiosité, où la culture dialogue avec l’actualité, et où prendre soin de soi va de pair avec l’attention portée aux autres." data-en="BEYOND is a magazine for young women who want to grow without changing themselves to please others. A space where aesthetics meet curiosity, culture meets current affairs, and caring for yourself goes hand in hand with caring about others.">BEYOND est un magazine pensé pour les jeunes femmes qui veulent évoluer sans se transformer pour plaire. Un espace où l’esthétique rencontre la curiosité, où la culture dialogue avec l’actualité, et où prendre soin de soi va de pair avec l’attention portée aux autres.</p><p data-fr="Notre ambition : proposer des contenus accessibles, documentés et inspirants, sans jugement ni pression. Dans nos décryptages, nous vérifions les faits, expliquons les enjeux, présentons les points de vue utiles et cherchons des pistes de solution. Parce qu’avoir du style, des idées et une conscience du monde peut aller ensemble." data-en="Our ambition is to offer accessible, well-researched and inspiring content, without judgement or pressure. In our explainers, we verify facts, explain the issues, present relevant perspectives and look for possible solutions. Because style, ideas and awareness of the world can go hand in hand.">Notre ambition : proposer des contenus accessibles, documentés et inspirants, sans jugement ni pression. Dans nos décryptages, nous vérifions les faits, expliquons les enjeux, présentons les points de vue utiles et cherchons des pistes de solution. Parce qu’avoir du style, des idées et une conscience du monde peut aller ensemble.</p><div class="values"><span>Curiosité</span><span>Égalité</span><span>Confiance</span><span>Culture</span><span>Engagement</span></div></div></div>
+  </section>
+
+  <section id="newsletter" style="border-bottom:0;padding-bottom:35px">
+    <div class="newsletter"><div><div class="eyebrow" data-fr="La lettre BEYOND" data-en="The BEYOND letter">La lettre BEYOND</div><h2 data-fr="Un peu de BEYOND dans ta boîte mail." data-en="A little BEYOND in your inbox.">Un peu de BEYOND dans ta boîte mail.</h2><p data-fr="Les nouvelles éditions, les articles à ne pas manquer et des idées à découvrir." data-en="New issues, must-read articles and ideas worth discovering.">Les nouvelles éditions, les articles à ne pas manquer et des idées à découvrir.</p></div><form id="signup"><input type="email" placeholder="Ton adresse e-mail" aria-label="Adresse e-mail" required><button type="submit" data-fr="M’inscrire" data-en="Sign me up">M’inscrire</button></form></div>
+    <p class="notice" id="formNote" data-fr="Formulaire de démonstration : il faudra le connecter à un service de newsletter avant la mise en ligne." data-en="Demo form: connect it to a newsletter service before publishing.">Formulaire de démonstration : il faudra le connecter à un service de newsletter avant la mise en ligne.</p>
+  </section>
+</main>
+<footer>
+  <div class="footer-top"><a class="logo-small" href="#accueil">BEYOND</a><div class="small-links"><a href="#apropos" data-fr="À propos" data-en="About">À propos</a><a href="#rubriques" data-fr="Rubriques" data-en="Sections">Rubriques</a><a href="#newsletter" data-fr="Newsletter" data-en="Newsletter">Newsletter</a></div></div>
+  <p>© 2026 BEYOND · <span data-fr="Le magazine des filles d’aujourd’hui." data-en="The magazine for today's young women.">Le magazine des filles d’aujourd’hui.</span></p>
+</footer>
+<script>
+let lang='fr';
+const langBtn=document.getElementById('langBtn');
+langBtn.addEventListener('click',()=>{
+  lang=lang==='fr'?'en':'fr';
+  document.documentElement.lang=lang;
+  document.querySelectorAll('[data-fr][data-en]').forEach(el=>{
+    el.innerHTML=el.dataset[lang];
+  });
+  const email=document.querySelector('input[type=email]');
+  email.placeholder=lang==='fr'?'Ton adresse e-mail':'Your email address';
+  langBtn.textContent=lang==='fr'?'EN':'FR';
+});
+document.getElementById('signup').addEventListener('submit',e=>{
+  e.preventDefault();
+  document.getElementById('formNote').textContent=lang==='fr'
+    ?'Merci ! Le formulaire est une maquette et ne collecte pas encore les inscriptions.'
+    :'Thank you! This is a demo form and does not collect subscriptions yet.';
+});
+</script>
+</body>
+</html>
